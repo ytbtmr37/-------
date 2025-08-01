@@ -1,0 +1,8 @@
+{
+  "name": "تحويل الصوت إلى نص",
+  "description": "An AI-powered application to transcribe audio recordings and provide timestamps for each sentence.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "prompt": ""
+}

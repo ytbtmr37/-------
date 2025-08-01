@@ -1,0 +1,35 @@
+{
+  "name": "ai-audio-transcriber",
+  "version": "1.0.0",
+  "description": "A project for audio transcription using AI.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "start-prod": "node start-server.js"
+  },
+  "keywords": [
+    "audio",
+    "transcription",
+    "ai",
+    "vite",
+    "react"
+  ],
+  "author": "Your Name or Organization",
+  "license": "ISC",
+  "dependencies": {
+    "@google/genai": "^1.12.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "vite-plugin-pwa": "^1.0.2",
+    "serve": "^14.2.1" 
+  },
+  "devDependencies": {
+    "@types/node": "^24.1.0",
+    "@vitejs/plugin-react": "^4.2.1",
+    "typescript": "^5.2.2",
+    "vite": "^5.0.8"
+  }
+}

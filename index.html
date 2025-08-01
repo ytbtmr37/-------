@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>تحويل الصوت إلى نص</title>
+    <link rel="stylesheet" href="index.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "@google/genai": "https://esm.sh/@google/genai@^0.14.0"
+        }
+      }
+    </script>
+    <script type="module" src="index.tsx"></script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body dir="rtl">
+    <main>
+      <h1>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="icon">
+          <path d="M12 14C13.1 14 14 13.1 14 12V6C14 4.9 13.1 4 12 4C10.9 4 10 4.9 10 6V12C10 13.1 10.9 14 12 14ZM17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2Z"></path>
+        </svg>
+        تحويل الصوت إلى نص
+      </h1>
+      <p>اضغط على الزر لبدء التسجيل، أو قم بتحميل ملف صوتي، وسيقوم الذكاء الاصطناعي بتحويله إلى نص.</p>
+
+      <div class="controls">
+        <div class="button-container">
+          <button id="recordButton" aria-label="بدء التسجيل">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="mic-icon">
+              <path d="M12 14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2S10 4.9 10 6v6c0 1.1.9 2 2 2z"></path><path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"></path>
+            </svg>
+            <span id="buttonLabel">بدء التسجيل</span>
+          </button>
+          <label for="fileInput" class="file-upload-label" role="button" tabindex="0">
+             <svg xmlns="http://www.w3.org/2000/svg" enable-background="new 0 0 24 24" viewBox="0 0 24 24" fill="currentColor" class="upload-icon">
+                <g><rect fill="none" height="24" width="24"></rect></g><g><path d="M18,15v3H6v-3H4v3c0,1.1,0.9,2,2,2h12c1.1,0,2-0.9,2-2v-3H18z M17,11l-1.41-1.41L13,12.17V4h-2v8.17L8.41,9.59L7,11l5,5 L17,11z"></path></g>
+              </svg>
+            <span>إضافة ملف صوتي</span>
+          </label>
+          <input type="file" id="fileInput" accept="audio/*" style="display: none;">
+        </div>
+        <p id="status" role="status" aria-live="polite">جاهز للبدء</p>
+      </div>
+
+      <div id="results">
+        <!-- Transcription results will be inserted here -->
+      </div>
+      
+      <audio id="audioPlayer" style="display: none;"></audio>
+    </main>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

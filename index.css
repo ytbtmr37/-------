@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+:root {
+  --background-color: #121212;
+  --surface-color: #1e1e1e;
+  --primary-color: #03dac6;
+  --primary-variant-color: #3700b3;
+  --on-background-color: #e0e0e0;
+  --on-surface-color: #ffffff;
+  --card-background: #2a2a2a;
+  --error-color: #cf6679;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Cairo', sans-serif;
+  background-color: var(--background-color);
+  color: var(--on-background-color);
+  line-height: 1.6;
+}
+
+main {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 2.5rem;
+  color: var(--on-surface-color);
+  margin-bottom: 0.5rem;
+}
+
+h1 .icon {
+  width: 40px;
+  height: 40px;
+  fill: var(--primary-color);
+}
+
+
+p {
+  max-width: 600px;
+  color: var(--on-background-color);
+  opacity: 0.8;
+}
+
+.controls {
+  margin: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.button-container {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+#recordButton, .file-upload-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem 2rem;
+  font-size: 1.2rem;
+  font-family: 'Cairo', sans-serif;
+  font-weight: bold;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  min-width: 200px;
+}
+
+#recordButton {
+  background-color: var(--primary-color);
+  color: #000000;
+}
+
+.file-upload-label {
+    background-color: var(--primary-variant-color);
+    color: var(--on-surface-color);
+}
+
+#recordButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(3, 218, 198, 0.2);
+}
+
+.file-upload-label:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(55, 0, 179, 0.2);
+}
+
+
+#recordButton:disabled, .file-upload-label[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+#recordButton.recording {
+  background-color: var(--error-color);
+  color: var(--on-surface-color);
+  animation: pulse 1.5s infinite;
+}
+
+#recordButton .mic-icon, .file-upload-label .upload-icon {
+  width: 24px;
+  height: 24px;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(207, 102, 121, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 20px rgba(207, 102, 121, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(207, 102, 121, 0);
+  }
+}
+
+#status {
+  min-height: 24px;
+  font-size: 1rem;
+  color: var(--on-background-color);
+  opacity: 0.9;
+  transition: color 0.3s;
+}
+
+#status.loading::after {
+    content: ''; /* Removed dots, using animation only on button */
+}
+
+
+#results {
+  width: 100%;
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.segment-card {
+  background-color: var(--card-background);
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  text-align: right;
+  border: 1px solid transparent;
+  border-left: 5px solid var(--primary-variant-color);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.segment-card:hover {
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.segment-card.playing {
+  border-color: var(--primary-color);
+  background-color: #333;
+}
+
+.segment-card .timestamp {
+  font-size: 0.9rem;
+  font-family: monospace;
+  color: var(--primary-color);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.segment-card .text {
+  font-size: 1.1rem;
+  color: var(--on-surface-color);
+  margin: 0;
+}
